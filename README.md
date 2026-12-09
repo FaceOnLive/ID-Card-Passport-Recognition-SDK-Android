@@ -1,121 +1,214 @@
-# FaceOnLive — ID Recognition SDK for Android
+<!-- faceonlive-brand:start -->
+<p align="center">
+  <a href="https://faceonlive.com/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/faceonlive-banner.svg" alt="FaceOnLive" width="288" height="100"></a>
+</p>
 
-On-device ID document recognition (MRZ, OCR, and portrait extraction) for Android. Scan passports, national ID cards, and driver's licenses entirely on the device — no data leaves the phone.
+<p align="center">
+<a href="https://solutions.faceonlive.si/docs"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/docs.svg" alt="Read the docs" width="137" height="28"></a>&nbsp;
+<a href="https://huggingface.co/FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/demos.svg" alt="Try live demos" width="142" height="28"></a>&nbsp;
+<a href="https://faceonlive.com/contacts/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/evaluation.svg" alt="Request evaluation" width="152" height="28"></a>
+<br>
+<a href="https://faceonlive.com/" title="FaceOnLive website"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/faceonlive.svg" alt="FaceOnLive website" width="24" height="24"></a>&ensp;
+<a href="mailto:contact@faceonlive.com" title="Email FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/email.svg" alt="Email FaceOnLive" width="24" height="24"></a>&ensp;
+<a href="https://www.linkedin.com/company/faceonlive-sdk/" title="FaceOnLive on LinkedIn"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/linkedin.svg" alt="FaceOnLive on LinkedIn" width="24" height="24"></a>&ensp;
+<a href="https://x.com/face_on_live" title="FaceOnLive on X"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/x.svg" alt="FaceOnLive on X" width="24" height="24"></a>&ensp;
+<a href="https://huggingface.co/FaceOnLive" title="FaceOnLive on Hugging Face"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/huggingface.svg" alt="FaceOnLive on Hugging Face" width="24" height="24"></a>
+<br>
+<a href="https://solutions.faceonlive.si/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/agent-solutions-badge.png" alt="Agent Solutions" width="168" height="23" align="absmiddle"></a>&nbsp;
+Self-hosted identity checks for AI agents via MCP and REST.
+</p>
 
-> Part of the [FaceOnLive](https://faceonlive.com) on-premises biometric SDK suite.
+<p align="center"><sub><b>ID card, passport and driver license recognition for Android: OCR, MRZ reading and ID document liveness detection. On-premise / on-device, fully offline. FaceOnLive.</b></sub></p>
 
----
+> Part of the [FaceOnLive](https://faceonlive.com) on-premises identity verification suite · [solutions.faceonlive.si](https://solutions.faceonlive.si) · [ID-Card-Passport-Recognition-SDK-Android on GitHub](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android)
+<!-- faceonlive-brand:end -->
+
+# FaceOnLive ID Card, Passport & Driver License Recognition SDK for Android — OCR, MRZ & Document Liveness
+
+> Drop `documentreadersdk.aar` into `libdocsdk/` → run on a **physical** phone (~10 min after Android Studio is ready).
+> Jump: [Quick Start](#quick-start) · [Get the AAR](#get-the-aar-libdocsdk) · [Run the demo](#run-the-demo) · [License](#sdk-license) · [Integrate](#setup-on-your-own-app)
+
+## Quick Start
+
+Use this for the **sample app** (check each box in order).
+
+- [ ] Clone ID-Document-Recognition-Android
+- [ ] Android Studio with **JDK 17** (`compileOptions` / `jvmTarget` are 17)
+- [ ] Download `documentreadersdk.aar` — [Get the AAR](#get-the-aar-libdocsdk)
+- [ ] Place it at `libdocsdk/documentreadersdk.aar` (not a nested folder)
+- [ ] Open **this** folder in Android Studio
+- [ ] Connect a **physical arm64** phone (emulator is not recommended)
+- [ ] Keep `applicationId` `com.facesdk.documentreader` for the demo license (until **12 Aug 2027**)
+- [ ] Run the app and grant camera when asked
+- [ ] Home status bar shows **Ready** → Camera / Gallery / About
+
+> Own app? → [Setup on your own app](#setup-on-your-own-app).
 
 ## Features
 
-- **ID document recognition** — extract text fields, MRZ, and the portrait photo from an ID.
-- **On-device & offline** — all processing runs locally; no network calls, no cloud.
-- **Camera & gallery input** — recognize from a live camera frame or an existing image.
-- **Structured JSON output** — document type, holder details, MRZ, and cropped images.
+| Feature | Supported |
+| ------- | --------- |
+| ID Card, Passport, and Driver License recognition | ✓ |
+| MRZ, Barcode, QR, and OCR data extraction | ✓ |
+| Live camera locate overlay + Capture | ✓ |
+| Gallery (front required, back optional) | ✓ |
+| Result (fields, Security, images, JSON) | ✓ |
+| Authenticity / Security (document liveness) | ✓ |
+| About | ✓ |
 
-## Requirements
+## Before you start
 
-| | |
-|---|---|
-| Min Android SDK | 24 (Android 7.0) |
-| Compile / Target SDK | 34 |
-| Language | Kotlin / Java |
-| IDE | Android Studio (Giraffe or newer) |
-| Permissions | `CAMERA` (for live capture) |
+| Step | What you need |
+| ---- | ------------- |
+| 1 | Android Studio + **JDK 17** + a **physical device** (emulator is not recommended) |
+| 2 | `documentreadersdk.aar` in `./libdocsdk/` — [Get the AAR](#get-the-aar-libdocsdk) |
+| 3 | Demo license is already in the repo (`LICENSE_KEY` for `com.facesdk.documentreader`, valid until **12 August 2027**). Request a new key only if you change `applicationId` — [SDK License](#sdk-license) |
 
-## Project structure
+Camera and Gallery unlock when the status bar shows **Ready**.
 
+### System requirements
+
+`documentreadersdk.aar` includes native libs for **four** ABIs. The sample app filters to `arm64-v8a` so the debug APK stays smaller — that is not an SDK limit.
+
+| Item | Minimum | Recommended |
+| ---- | ------- | ----------- |
+| Android Studio | AGP **8.5.2**, Gradle **8.7**, JDK **17** | Same |
+| Android | API **24** (7.0); `compileSdk` / `targetSdk` **34** | API **29** (10) or newer |
+| ABI | `arm64-v8a` (demo); AAR also has `armeabi-v7a`, `x86_64`, `x86` | `arm64-v8a` phones |
+| RAM | 4 GB | 6 GB or more |
+| CPU | 4+ cores | Mid-range SoC from ~2019 or newer |
+| Camera | Rear camera | 1080p, autofocus |
+| Device | Physical device | Same; emulator is not for camera |
+
+---
+
+## Get the AAR (`libdocsdk`)
+
+`libdocsdk/documentreadersdk.aar` is empty on GitHub because the binary is too large. Gradle fails fast if the file is missing.
+
+### Where to download
+
+**DocumentReader-Android-App runtime (Google Drive)**
+
+### How to place it
+
+```bash
+cd ID-Document-Recognition-LivenessDetection-Android
 ```
-ID_Recognition_SDK_Android/
-├── app/                     # Demo application
-│   └── src/main/java/com/bio/idcardrecognition/
-│       ├── Config.kt        # ← put your license key here
-│       ├── MainActivity.kt  # Entry point: activate, init, pick image
-│       ├── CameraActivityKt.kt  # Live camera recognition
-│       └── ResultActivity.kt    # Renders the JSON result
-├── libidsdk/                # The ID Recognition SDK (idsdk.aar)
-└── libfotoapparat/          # Camera helper library
+
+1. Download `documentreadersdk.aar` from the Drive folder.
+2. Put it **here** (not in a nested folder):
+
+```text
+ID-Document-Recognition-Android/
+└── libdocsdk/
+    └── documentreadersdk.aar
 ```
 
-## Setup
+---
 
-1. Open the project in **Android Studio**.
-2. Get a license key — start a free trial at **https://faceonlive.com**.
-3. Open `app/src/main/java/com/bio/idcardrecognition/Config.kt` and set your key:
-   ```kotlin
-   object Config {
-       const val LICENSE_KEY = "PASTE_YOUR_LICENSE_KEY_HERE"
-   }
-   ```
-4. Build and run on a physical device (recommended for camera use).
+## Run the demo
 
-## Quick start
+1. Open **this** folder in Android Studio.
+2. Select a physical device and Run. The demo already has a valid `LICENSE_KEY` for `com.facesdk.documentreader`.
+3. Wait for the **status bar** at the bottom of Home: `Checking license…` → `Loading database…` → **Ready**. Camera and Gallery stay disabled until then.
+
+Home tiles are one row under the title: **Camera** | **Gallery** | **About**.
+
+- **Camera** — live document locate overlay; tap **Capture** when the score is ready (≥ 50%) to run on-device OCR, MRZ, barcode, and authenticity checks.
+- **Gallery** — pick Front (required) and Back (optional), then Recognize for two-sided ID processing.
+- **Result** — tabs **Result** / **Security** / **Images** / **Raw JSON** for fields, liveness, crops, and the full JSON response.
+
+## SDK License
+
+Licenses are **offline** and bound to your `applicationId`.
+
+The sample app already includes a valid key for `com.facesdk.documentreader` (until **12 August 2027**). You only need a new key if you use a different `applicationId`.
+
+### How to get a license
+
+Please contact FaceOnLive to get a license for **your own app**.
+
+### License capabilities (Recognition + Liveness)
+
+After activation, `getLicenseStatus` reports what the key unlocks. Home shows the same summary on the status bar (for example **Ready · Recognition + Liveness**). About shows **License: …**.
+
+| Capability | Meaning |
+| ---------- | ------- |
+| **Recognition** | OCR, MRZ, barcode/QR, and document type classification |
+| **Liveness** (authenticity) | Document authenticity: physical document, security patterns, photo origin, barcode format |
+
+Typical labels:
+
+- **Recognition + Liveness** — full identity verification (Result + Liveness tabs)
+- **Recognition** — OCR, MRZ, and barcode only; Security stays empty / not checked
+- **Liveness** — authenticity / document liveness only; OCR/MRZ/barcode stays empty / not checked
+- **Not licensed** — until you activate
+
+---
+
+## Setup on your own app
+
+You need `libdocsdk/` (the AAR) and `com.facesdk.documentreadersdk.DocumentReaderSDK`. You do **not** need this demo’s `MainActivity` / `CameraActivity`.
+
+1. Copy the `libdocsdk` folder into your project root and put `documentreadersdk.aar` inside it ([Drive](#get-the-aar-libdocsdk)).
+2. `settings.gradle`: `include ':libdocsdk'`
+3. `app/build.gradle`: `minSdk 24`, `implementation project(':libdocsdk')`. Optional: `abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'` (the AAR ships all four).
+4. Request a license for **your** `applicationId`, not the demo’s.
+5. Call `init` and all process methods **off the UI thread**.
+
+---
+
+## About SDK
 
 ```kotlin
-import com.bio.idsdk.IDSDK
-
-// 1. Activate + initialize (once, e.g. in onCreate)
-if (IDSDK.setActivation(Config.LICENSE_KEY) == IDSDK.SDK_SUCCESS) {
-    IDSDK.init(context)
-}
-
-// 2. Recognize an ID document from a Bitmap
-val json: String? = IDSDK.idcardRecognition(bitmap)
-
-// 3. Parse the result
-json?.let {
-    val result = JSONObject(it)
-    val name = result.optString("Full Name")
-    val docType = result.optString("Document Name")
-}
+import com.facesdk.documentreadersdk.DocumentReaderSDK
 ```
 
-## API reference
+Call order (background thread): `getMachineCode` → `setActivation` → `init` → `getLicenseStatus` → `recognize` / `locateDocument`. `0` = `SDK_SUCCESS`. Process methods return JSON.
 
-`com.bio.idsdk.IDSDK`
-
-| Method | Description | Returns |
-|---|---|---|
-| `setActivation(license: String): Int` | Activate the SDK with your license key. Call once before `init`. | `SDK_SUCCESS` on success, else an error code |
-| `init(context: Context): Int` | Load the recognition models. Call once after activation. | `SDK_SUCCESS` on success |
-| `idcardRecognition(bitmap: Bitmap): String?` | Recognize an ID document in the image. | JSON result string, or `null` if nothing was detected |
-| `yuv2Bitmap(frame: ByteArray, width: Int, height: Int, rotation: Int): Bitmap` | Convert a camera YUV frame to a `Bitmap` for live recognition. | `Bitmap` |
-
-**Constants**
-
-| Constant | Meaning |
-|---|---|
-| `IDSDK.SDK_SUCCESS` | Operation succeeded (`0`). Any other value is an error. |
-
-### Result format
-
-`idcardRecognition()` returns a JSON string:
-
-```json
-{
-  "Document Name": "Passport",
-  "Issuing State Code": "USA",
-  "Full Name": "JOHN DOE",
-  "Position": "…",
-  "Quality": "…",
-  "MRZ": { "…": "…" },
-  "Images": {
-    "Portrait": "<base64 JPEG>",
-    "Document": "<base64 JPEG>"
-  }
-}
+```kotlin
+Thread {
+    var ret = DocumentReaderSDK.setActivation(context, "FP1.…")
+    if (ret == DocumentReaderSDK.SDK_SUCCESS) {
+        ret = DocumentReaderSDK.init(context)
+    }
+}.start()
 ```
 
-If no document is detected, `Document Name` is `"Unknown"`.
+| Method | Role |
+| ------ | ---- |
+| `getMachineCode` / `setActivation` / `init` / `deinit` | License + engine lifecycle |
+| `getLicenseStatus` | Recognition / Liveness flags + label |
+| `locateDocument(bitmap)` | Live corners + score (overlay, no OCR) |
+| `recognize(bitmap)` | OCR / MRZ / barcode from one image |
+| `recognize(front, back, authenticity)` | Front + optional back; authenticity `"normal"` or `"none"` |
+| `documentRecognition(front, back?)` | OCR / MRZ / barcode only |
+| `documentLiveness(front, back?)` | Authenticity / security only |
 
-## License & activation
+| Code | Constant | Status |
+| ---- | -------- | ------ |
+| 0 | `SDK_SUCCESS` | Activate / init OK |
+| 1 | `SDK_LICENSE_INVALID` | Invalid license |
+| 2 | `SDK_LICENSE_EXPIRED` | Expired license |
+| 3 | `SDK_NOT_ACTIVATED` | Not activated |
+| 4 | `SDK_INIT_FAILED` | Init failed |
 
-This SDK requires a valid license key. Get a free trial or a commercial license at **[faceonlive.com](https://faceonlive.com)**. Do **not** commit your license key or signing keystore to version control.
+---
 
-## Support
+<!-- faceonlive-footer:start -->
+---
 
-- 🌐 Website: https://faceonlive.com
-- ✉️ Email: contact@faceonlive.com
+## More from FaceOnLive
 
-## 📦 Full SDK download
-This repository contains the source/demo code only. Download the complete SDK — engine libraries and models, with full project structure — from the [Releases](../../releases) page and extract it over this project.
+| Product | Platforms |
+| ------- | --------- |
+| **Face Recognition + Liveness** | [Android](https://github.com/FaceOnLive/Face-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/Face-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/Face-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows) · [.NET](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows-DotNet) |
+| **Face Liveness Detection (anti-spoofing)** | [Android](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-iOS) · [Linux](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Linux) |
+| **ID Card, Passport & Driver License** | [Android](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Windows) |
+| **ID Document Liveness** | [Linux](https://github.com/FaceOnLive/ID-Document-Liveness-Detection-SDK-Linux) |
+| **DeepFake Detection** | [Linux](https://github.com/FaceOnLive/DeepFake-Detection-SDK-Linux) |
+| **AI agents & MCP** | [IDV-Agent](https://github.com/FaceOnLive/IDV-Agent) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+**Website** [faceonlive.com](https://faceonlive.com) · **Docs** [solutions.faceonlive.si/docs](https://solutions.faceonlive.si/docs) · **Demos** [Hugging Face](https://huggingface.co/FaceOnLive) · **Contact** [contact@faceonlive.com](mailto:contact@faceonlive.com) · [LinkedIn](https://www.linkedin.com/company/faceonlive-sdk/) · [X](https://x.com/face_on_live)
+<!-- faceonlive-footer:end -->

@@ -3,55 +3,80 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
-    namespace 'com.bio.idcardrecognition'
+    namespace 'com.facesdk.documentreader'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.bio.idcardrecognition"
+        applicationId "com.facesdk.documentreader"
         minSdk 24
         targetSdk 34
-        versionCode 5
-        versionName "1.4"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
+        versionCode 1
+        versionName "0.1.0"
         ndk {
-            abiFilters 'arm64-v8a', 'armeabi-v7a'
+            // AAR includes arm64-v8a, armeabi-v7a, x86_64, x86.
+            // Demo APK stays arm64-only so debug installs stay smaller.
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+
+    packaging {
+        jniLibs {
+            // Uncompressed + 16 KB zip-aligned (AGP 8.5+). Required for Android 15 16 KB pages.
+            useLegacyPackaging = false
+            // Prevent strip*DebugSymbols from destroying offline license natives.
+            keepDebugSymbols += ['**/*.so']
+        }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 }
 
 dependencies {
-
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.9.0'
+    implementation project(':libdocsdk')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-
-    implementation project(path: ':libidsdk')
-
-    implementation 'com.itextpdf:itextpdf:5.5.10'
-
-    // PDF library
-    // implementation 'io.fotoapparat:fotoapparat:2.7.0'
-    implementation project(path: ':libfotoapparat')
-
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    implementation 'androidx.activity:activity-ktx:1.9.2'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    // 1.4.2+ ships 16 KB–aligned libimage_processing_util_jni.so
+    def camerax = '1.4.2'
+    implementation "androidx.camera:camera-core:$camerax"
+    implementation "androidx.camera:camera-camera2:$camerax"
+    implementation "androidx.camera:camera-lifecycle:$camerax"
+    implementation "androidx.camera:camera-view:$camerax"
 }

@@ -1,0 +1,13 @@
+// Consumes the FaceSDKKit Document Reader AAR produced by ID-Document-Recognition-LivenessDetection-Android-SDK.
+// Filled by: python scripts/export.py  (from the Build kit)
+// The demo app must depend on project(':libdocsdk') only — no app/jniLibs overlays.
+def aar = file("documentreadersdk.aar")
+if (!aar.exists()) {
+    throw new GradleException(
+        "Missing libdocsdk/documentreadersdk.aar.\n" +
+        "From ID-Document-Recognition-LivenessDetection-Android-SDK run:\n" +
+        "  python scripts/export.py --rebuild"
+    )
+}
+configurations.maybeCreate("default")
+artifacts.add("default", aar)
