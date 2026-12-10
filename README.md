@@ -25,6 +25,34 @@ Self-hosted identity checks for AI agents via MCP and REST.
 
 # FaceOnLive ID Card, Passport & Driver License Recognition SDK for Android — OCR, MRZ & Document Liveness
 
+<!-- faceonlive-overview:start -->
+<p align="center">
+<img src="https://img.shields.io/badge/platform-Android-7A5BC4?style=flat-square&logo=android&logoColor=white" alt="badge">
+<img src="https://img.shields.io/badge/runs-100%25_offline-2A1E3D?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/by-FaceOnLive-EC8A3A?style=flat-square" alt="badge">
+</p>
+
+On-device **ID card, passport and driver license recognition SDK for Android**: OCR, MRZ reading and ID document liveness detection, fully offline.
+
+| | |
+| --- | --- |
+| **Platform** | Android |
+| **Integration** | AAR · Kotlin / Java |
+| **Deployment** | On-device — runs inside your app, no backend needed |
+| **Website** | [faceonlive.com](https://faceonlive.com) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+### Highlights
+
+- **Document recognition** — ID cards, passports and driver licenses
+- **Data extraction** — OCR, MRZ, barcode and QR fields
+- **ID document liveness** — screening for copies and screen replays
+- **Private by design** — offline, no cloud calls; documents stay on your device or server
+
+### Use cases
+
+eKYC / KYC onboarding · bank, fintech and telecom account opening · hotel, airport and visitor registration · age-restricted sales · document fraud screening.
+<!-- faceonlive-overview:end -->
+
 > Drop `documentreadersdk.aar` into `libdocsdk/` → run on a **physical** phone (~10 min after Android Studio is ready).
 > Jump: [Quick Start](#quick-start) · [Get the AAR](#get-the-aar-libdocsdk) · [Run the demo](#run-the-demo) · [License](#sdk-license) · [Integrate](#setup-on-your-own-app)
 
@@ -88,15 +116,15 @@ Camera and Gallery unlock when the status bar shows **Ready**.
 
 ### Where to download
 
-**DocumentReader-Android-App runtime (Google Drive)**
+**Download `documentreadersdk.aar` from [Releases](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android/releases)**
 
 ### How to place it
 
 ```bash
-cd ID-Document-Recognition-LivenessDetection-Android
+cd ID-Card-Passport-Recognition-SDK-Android
 ```
 
-1. Download `documentreadersdk.aar` from the Drive folder.
+1. Download `documentreadersdk.aar` from [Releases](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android/releases).
 2. Put it **here** (not in a nested folder):
 
 ```text
@@ -151,7 +179,7 @@ Typical labels:
 
 You need `libdocsdk/` (the AAR) and `com.facesdk.documentreadersdk.DocumentReaderSDK`. You do **not** need this demo’s `MainActivity` / `CameraActivity`.
 
-1. Copy the `libdocsdk` folder into your project root and put `documentreadersdk.aar` inside it ([Drive](#get-the-aar-libdocsdk)).
+1. Copy the `libdocsdk` folder into your project root and put `documentreadersdk.aar` inside it ([Get the AAR](#get-the-aar-libdocsdk)).
 2. `settings.gradle`: `include ':libdocsdk'`
 3. `app/build.gradle`: `minSdk 24`, `implementation project(':libdocsdk')`. Optional: `abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'` (the AAR ships all four).
 4. Request a license for **your** `applicationId`, not the demo’s.
